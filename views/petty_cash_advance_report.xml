@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- HTML Report (for Print button) -->
+    <record id="action_report_advance_html" model="ir.actions.report">
+        <field name="name">Petty Cash Advance</field>
+        <field name="model">petty.cash.advance</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">petty_cash.report_petty_cash_advance</field>
+        <field name="report_file">petty_cash.report_petty_cash_advance</field>
+    </record>
+
+    <!-- PDF Report (for download) -->
+    <record id="action_report_advance_pdf" model="ir.actions.report">
+        <field name="name">Petty Cash Advance</field>
+        <field name="model">petty.cash.advance</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">petty_cash.report_petty_cash_advance</field>
+        <field name="report_file">petty_cash.report_petty_cash_advance</field>
+        <field name="print_report_name">'Petty Cash Advance - %s' % (object.name)</field>
+    </record>
+
+    <!-- Legacy binding (for Print menu - optional) -->
+    <record id="action_report_petty_cash_advance" model="ir.actions.report">
+        <field name="name">Petty Cash Advance</field>
+        <field name="binding_model_id" ref="model_petty_cash_advance" />
+        <field name="model">petty.cash.advance</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">petty_cash.report_petty_cash_advance</field>
+        <field name="report_file">petty_cash.report_petty_cash_advance</field>
+    </record>
+</odoo>

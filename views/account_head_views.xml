@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Account Head Tree View -->
+    <record id="view_account_head_tree" model="ir.ui.view">
+        <field name="name">account.head.tree</field>
+        <field name="model">account.head</field>
+        <field name="arch" type="xml">
+            <list string="Account Heads">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="account_id"/>
+                <field name="advance_account_id"/>
+                <field name="payable_account_id"/>
+
+            </list>
+        </field>
+    </record>
+
+    <record id="view_account_head_form" model="ir.ui.view">
+        <field name="name">account.head.form</field>
+        <field name="model">account.head</field>
+        <field name="arch" type="xml">
+            <form string="Account Head">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="company_id"/>
+                        <field name="account_id"
+                               domain="[('account_type', 'in', ('expense', 'expense_depreciation', 'expense_direct_cost')), ('company_ids', '=', company_id)]"/>
+                        <field name="advance_account_id" domain="[('account_type', 'in', (
+                                        'asset_fixed',
+                                        'asset_non_current',
+                                        'asset_current', 'asset_receivable', 'asset_cash', 'asset_prepayments')
+                                    ), ('company_ids', '=', company_id)]"/>
+                        <field name="payable_account_id"
+                               domain="[('account_type', 'in', ('liability_payable', 'liability_current', 'liability_non_current', 'liability_credit_card')), ('company_ids', '=', company_id)]"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Account Head Action -->
+    <record id="action_account_head" model="ir.actions.act_window">
+        <field name="name">Account Heads</field>
+        <field name="res_model">account.head</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Account Head
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+
+</odoo>

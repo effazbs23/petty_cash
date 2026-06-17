@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="petty_cash.list">
+      <field name="name">petty_cash list</field>
+      <field name="model">petty_cash.petty_cash</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </list>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="petty_cash.action_window">
+      <field name="name">petty_cash window</field>
+      <field name="res_model">petty_cash.petty_cash</field>
+      <field name="view_mode">list,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="petty_cash.action_server">
+      <field name="name">petty_cash server</field>
+      <field name="model_id" ref="model_petty_cash_petty_cash"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="petty_cash" id="petty_cash.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="petty_cash.menu_1" parent="petty_cash.menu_root"/>
+    <menuitem name="Menu 2" id="petty_cash.menu_2" parent="petty_cash.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="petty_cash.menu_1_list" parent="petty_cash.menu_1"
+              action="petty_cash.action_window"/>
+    <menuitem name="Server to list" id="petty_cash" parent="petty_cash.menu_2"
+              action="petty_cash.action_server"/>
+-->
+  </data>
+</odoo>

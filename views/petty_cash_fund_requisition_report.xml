@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- HTML Report (for Print button) -->
+    <record id="action_report_fund_requisition_html" model="ir.actions.report">
+        <field name="name">Fund Requisition Advance</field>
+        <field name="model">petty.cash.fund.requisition</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">petty_cash.report_petty_cash_fund_requisition</field>
+        <field name="report_file">petty_cash.report_petty_cash_fund_requisition</field>
+    </record>
+
+    <!-- PDF Report (for download) -->
+    <record id="action_report_fund_requisition_pdf" model="ir.actions.report">
+        <field name="name">Fund Requisition Advance</field>
+        <field name="model">petty.cash.fund.requisition</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">petty_cash.report_petty_cash_fund_requisition</field>
+        <field name="report_file">petty_cash.report_petty_cash_fund_requisition</field>
+        <field name="print_report_name">'Fund Requisition Advance - %s' % (object.name)</field>
+    </record>
+
+    <!-- Legacy binding (for Print menu - optional) -->
+    <record id="action_report_petty_cash_fund_requisition" model="ir.actions.report">
+        <field name="name">Fund Requisition Advance</field>
+        <field name="binding_model_id" ref="model_petty_cash_fund_requisition" />
+        <field name="model">petty.cash.fund.requisition</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">petty_cash.report_petty_cash_fund_requisition</field>
+        <field name="report_file">petty_cash.report_petty_cash_fund_requisition</field>
+    </record>
+</odoo>

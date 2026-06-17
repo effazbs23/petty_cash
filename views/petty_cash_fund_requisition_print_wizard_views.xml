@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="petty_cash_fund_requisition_print_wizard_view_form" model="ir.ui.view">
+        <field name="name">petty.cash.fund.requisition.print.wizard.view.form</field>
+        <field name="model">petty.cash.fund.requisition.print.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Select Lines to Print">
+                <group>
+                    <field name="requisition_id" readonly="1" force_save="1"/>
+                </group>
+                <field name="line_ids" force_save="1">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="to_print" force_save="1"/>
+                        <field name="requisition_line_id" readonly="1" force_save="1"/>
+                        <field name="particulars" readonly="1" force_save="1"/>
+                        <field name="amount" widget="monetary" readonly="1" force_save="1"/>
+                        <field name="currency_id" column_invisible="1" force_save="1"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_print" string="Print Selected" type="object" class="oe_highlight"/>
+                    <button name="action_print_all" string="Print All" type="object"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

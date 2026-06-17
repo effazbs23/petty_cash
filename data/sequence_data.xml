@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_petty_cash_fund" model="ir.sequence">
+        <field name="name">Petty Cash Fund</field>
+        <field name="code">petty.cash.fund</field>
+        <field name="prefix">PCF/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_petty_cash_request" model="ir.sequence">
+        <field name="name">Petty Cash Request</field>
+        <field name="code">petty.cash.request</field>
+        <field name="prefix">PCR/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_petty_cash_issue" model="ir.sequence">
+        <field name="name">Petty Cash Issue</field>
+        <field name="code">petty.cash.issue</field>
+        <field name="prefix">PCI/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_petty_cash_advance" model="ir.sequence">
+        <field name="name">Petty Cash Advance</field>
+        <field name="code">petty.cash.advance</field>
+        <field name="prefix">PCA/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_petty_cash_settlement" model="ir.sequence">
+        <field name="name">Petty Cash Settlement</field>
+        <field name="code">petty.cash.settlement</field>
+        <field name="prefix">PCS/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_petty_cash_fund_requisition" model="ir.sequence">
+        <field name="name">Petty Cash Fund Requisition</field>
+        <field name="code">petty.cash.fund.requisition</field>
+        <field name="prefix">PCFR/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+
+    <record id="seq_petty_cash_fund_requisition_settlement" model="ir.sequence">
+        <field name="name">Petty Cash Fund Requisition Settlement</field>
+        <field name="code">petty.cash.fund.requisition.settlement</field>
+        <field name="prefix">PCFRS/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+</odoo>

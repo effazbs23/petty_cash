@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="report_petty_cash_fund_requisition">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div id="oe_structure_report_fund_req_1" class="oe_structure" />
+                        <t t-set="layout_document_title">
+                            <span t-field="o.name" />
+                        </t>
+
+                        <div
+                            class="col-12"
+                            style="position: relative; min-height: 10px;"
+                        >
+                            <span
+                                t-field="o.state"
+                                class="badge rounded-pill bg-secondary fs-6 px-3 py-2"
+                                style="position: absolute; top: 0; right: 0;"
+                            />
+                        </div>
+                        <br />
+                        <br />
+
+                        <t t-set="print_lines" t-value="data.get('selected_lines', []) if data else []" />
+
+                        <div class="row mt32 mb32">
+                            <div class="col-12">
+                                <table
+                                    class="table table-sm mb-0"
+                                    style="border: 1px solid #dee2e6;
+                                       border-radius: 12px;
+                                       border-collapse: separate;
+                                       border-spacing: 0;
+                                       overflow: hidden; width: 100%;
+                                       font-size: 14px;"
+                                >
+                                    <tbody>
+                                        <tr>
+                                            <td
+                                                class="fw-bold"
+                                                style="width: 20%; padding: 10px;"
+                                            >Company</td>
+                                            <td style="width: 5%; padding: 10px;">:</td>
+                                            <td style="width: 25%; padding: 10px;">
+                                                <span t-field="o.company_id.name" />
+                                            </td>
+
+                                            <td
+                                                class="fw-bold"
+                                                style="padding: 10px;"
+                                            >Currency</td>
+                                            <td style="padding: 10px;">:</td>
+                                            <td style="padding: 10px;">
+                                                <span t-field="o.currency_id.name" />
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td
+                                                class="fw-bold"
+                                                style="padding: 10px;"
+                                            >Vessel/Cost Center</td>
+                                            <td style="padding: 10px;">:</td>
+                                            <td style="padding: 10px;">
+                                                <span t-field="o.vessel_id.name" />
+                                            </td>
+
+                                            <td
+                                                class="fw-bold"
+                                                style="padding: 10px;"
+                                            >Requisition Date</td>
+                                            <td style="padding: 10px;">:</td>
+                                            <td style="padding: 10px;">
+                                                <span t-field="o.date" />
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+
+                                            <td
+                                                class="fw-bold"
+                                                style="padding: 10px;"
+                                            >Total Amount</td>
+                                            <td style="padding: 10px;">:</td>
+                                            <td style="padding: 10px;">
+                                                <t t-set="printed_total" t-value="sum(line.get('amount', 0) for line in print_lines)" />
+                                                <span
+                                                    t-esc="printed_total"
+                                                    t-options='{"widget": "monetary", "display_currency": o.currency_id}'
+                                                />
+                                            </td>
+
+                                            <td
+                                                class="fw-bold"
+                                                style="padding: 10px;"
+                                            ></td>
+                                            <td style="padding: 10px;"></td>
+                                            <td style="padding: 10px;">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Requisition Lines Table -->
+                        <div class="row mb16" t-if="o.line_ids">
+                            <div class="col-12">
+                                <strong style="font-size: 14px;">Requisition Lines:</strong>
+                                <table
+                                    class="table table-sm mt-2"
+                                    style="border: 1px solid #dee2e6; font-size: 14px;"
+                                >
+                                    <thead style="background-color: #f8f9fa;">
+                                        <tr>
+                                            <th style="padding: 10px; width: 8%;">SL</th>
+                                            <th style="padding: 10px; width: 25%;">Particulars</th>
+                                            <th style="padding: 10px; width: 15%;">Account Head</th>
+                                            <th style="padding: 10px; width: 10%;">Fund Type</th>
+                                            <th style="padding: 10px; width: 10%;">Line Type</th>
+                                            <th style="padding: 10px; width: 12%;">Employee</th>
+                                            <th style="padding: 10px; width: 20%; text-align: right;">Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="sl_no" t-value="0" />
+                                        <tr t-foreach="print_lines" t-as="line">
+                                            <t t-set="sl_no" t-value="sl_no + 1" />
+                                            <td style="padding: 10px;">
+                                                <t t-esc="sl_no" />
+                                            </td>
+                                            <td style="padding: 10px;">
+                                                <t t-esc="line.get('particulars', '')" />
+                                            </td>
+                                            <td style="padding: 10px;">
+                                                <t t-esc="line.get('account_head_name', '')" />
+                                            </td>
+                                            <td style="padding: 10px;">
+                                                <t t-esc="line.get('fund_type', '')" />
+                                            </td>
+                                            <td style="padding: 10px;">
+                                                <t t-esc="line.get('line_type', '')" />
+                                            </td>
+                                            <td style="padding: 10px;">
+                                                <t t-esc="line.get('employee_name', '')" />
+                                            </td>
+                                            <td style="padding: 10px; text-align: right;">
+                                                <span
+                                                    t-esc="line.get('amount', 0)"
+                                                    t-options='{"widget": "monetary", "display_currency": o.currency_id}'
+                                                />
+                                            </td>
+                                        </tr>
+                                        <tr style="border-top: 2px solid #000; background-color: #f8f9fa;">
+                                            <td colspan="6" style="padding: 10px; text-align: right;">
+                                                <strong>Total Amount:</strong>
+                                            </td>
+                                            <td style="padding: 10px; text-align: right;">
+                                                <strong>
+                                                    <span
+                                                        t-esc="printed_total"
+                                                        t-options='{"widget": "monetary", "display_currency": o.currency_id}'
+                                                    />
+                                                </strong>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row mt32" t-if="o.notes">
+                            <div class="col-12">
+                                <strong style="font-size: 14px;">Notes:</strong>
+                                <p t-field="o.notes" style="font-size: 14px;" />
+                            </div>
+                        </div>
+
+                        <!-- Signature block -->
+                        <div
+                            style="margin-top: 100px; page-break-inside: avoid; font-size: 14px;"
+                        >
+                            <div
+                                style="border-top: 1px solid #dee2e6; padding-top: 30px;"
+                            >
+                                <div class="row">
+                                    <div class="col-6">
+                                        <p class="mb-1">
+                                            <strong>Requested By:</strong>
+                                        </p>
+                                        <p class="mb-1">
+                                            <span t-field="o.employee_id.name" />
+                                        </p>
+                                        <p class="mb-4 text-muted">
+                                            Date: <span
+                                            t-field="o.date"
+                                            t-options='{"widget": "date"}'
+                                        />
+                                        </p>
+                                        <div
+                                            style="border-top: 1px solid #000; width: 80%; padding-top: 10px; margin-top: 60px;"
+                                        >
+                                            <small class="text-muted">Signature</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <p class="mb-1">
+                                            <strong>Received By:</strong>
+                                        </p>
+                                        <p class="mb-2">
+                                            Name : ________________________________
+                                        </p>
+                                        <p class="mb-4 text-muted">
+                                            Date: <span
+                                            t-field="o.write_date"
+                                            t-options='{"widget": "date"}'
+                                        />
+                                        </p>
+                                        <div
+                                            style="border-top: 1px solid #000; width: 80%; margin-left: auto; padding-top: 10px; margin-top: 60px;"
+                                        >
+                                            <small class="text-muted">Signature</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="oe_structure_report_fund_req_2" class="oe_structure" />
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

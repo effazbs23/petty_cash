@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Fund Requisition Advance Form View -->
+    <record id="petty_cash_fund_requisition_view_form" model="ir.ui.view">
+        <field name="name">petty.cash.fund.requisition.view.form</field>
+        <field name="model">petty.cash.fund.requisition</field>
+        <field name="arch" type="xml">
+            <form string="Fund Requisition Advance">
+                <header>
+                    <button name="action_submit" string="Submit" type="object"
+                            class="oe_highlight" invisible="state != 'draft'" data-hotkey="q"/>
+                    <button name="action_approve" string="Approve" type="object"
+                            class="oe_highlight" invisible="state != 'submitted'" data-hotkey="w"/>
+                    <button name="action_open_print_wizard" string="Print" type="object"
+                            class="oe_highlight" invisible="state not in ('approved', 'disbursed', 'partially_disbursed')"/>
+                    <button name="action_disburse" string="Disburse" type="object"
+                            class="oe_highlight" invisible="state not in ('approved', 'partially_disbursed')" data-hotkey="e"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,approved,partially_disbursed,disbursed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_bills" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="bill_count == 0">
+                            <field name="bill_count" widget="statinfo" string="Bills"/>
+                        </button>
+                        <button name="action_view_payments" type="object" class="oe_stat_button" icon="fa-money" invisible="payment_count == 0">
+                            <field name="payment_count" widget="statinfo" string="Payments"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Reference"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" required="1" readonly="state != 'draft'"/>
+                            <field name="employee_id" invisible="1"/>
+                            <field name="created_by" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="vessel_id" required="1"
+                                   options="{'no_create': True, 'no_create_edit': True}" readonly="state != 'draft'"/>
+                            <field name="date" required="1" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Requisition Lines" name="lines" >
+                            <field name="line_ids" readonly="state in ('disbursed', 'partially_disbursed')" force_save="1">
+                                <list editable="bottom" create="parent.state == 'draft'" delete="parent.state == 'draft'">
+                                    <field name="particulars" required="1" readonly="parent.state != 'draft'"/>
+                                    <field name="account_head_id" required="1" domain="[('company_id', '=', company_id)]" readonly="parent.state != 'draft'"/>
+                                    <field name="voyage_id" readonly="parent.state != 'draft'"/>
+                                    <field name="fund_type" readonly="parent.state != 'draft'"/>
+                                    <field name="line_type" invisible="fund_type != 'advance'" required="fund_type == 'advance'" string="Advance For" readonly="parent.state != 'draft'"/>
+                                    <field name="po_id" invisible="fund_type != 'advance' or line_type == 'employee'"
+                                           required="fund_type == 'advance' and line_type != 'employee'" readonly="parent.state != 'draft'"/>
+                                    <field name="employee_id"  required="1" readonly="parent.state != 'draft'"/>
+                                    <field name="signed_document" invisible="line_type != 'employee'" filename="signed_document_name" readonly="parent.state in ('disbursed', 'partially_disbursed')"/>
+                                    <field name="signed_document_name" column_invisible="1"/>
+                                    <field name="journal_id" required="1" readonly="parent.state != 'draft'"/>
+                                    <field name="bill_id"
+                                           invisible="fund_type != 'payable'"
+                                           required="fund_type == 'payable'"
+                                           domain="[('move_type', '=', 'in_invoice'), ('state', '=', 'posted'), ('payment_state', '=', 'not_paid')]" readonly="parent.state != 'draft'"/>
+                                    <field name="date"
+                                           string="Date" required="1" readonly="parent.state != 'draft'"/>
+                                    <field name="budget" sum="Total Budget" widget="monetary" readonly="parent.state != 'draft'"/>
+                                    <field name="expenses_incurred" sum="Total Expenses" widget="monetary" readonly="parent.state != 'draft'" optional="show"/>
+                                    <field name="amount" sum="Total Requested" widget="monetary" readonly="parent.state != 'draft'"/>
+                                    <field name="remarks" readonly="parent.state != 'draft'" optional="hide"/>
+                                    <field name="settlement_state" widget="badge"
+                                           decoration-info="settlement_state == 'not_settled'"
+                                           decoration-warning="settlement_state == 'partially_settled'"
+                                           decoration-success="settlement_state == 'fully_settled'" optional="hide"/>
+                                    <field name="unsettled_balance" widget="monetary" optional="hide"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="to_disburse" widget="boolean_toggle" readonly="parent.state == 'disbursed' or disbursed" force_save="1"/>
+                                    <field name="disbursed"  optional="hide"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="total_budget" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}"/>
+                                <field name="total_expenses_incurred" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}"/>
+                                <field name="total_amount" class="monetary"
+                                       widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                <field name="total_settled_amount" widget="monetary"/>
+                                <field name="total_unsettled_balance" widget="monetary"
+                                       class="oe_subtotal_footer_separator"/>
+                            </group>
+                        </page>
+                        <page string="Settlements" name="settlements" invisible="not settlement_line_ids">
+                            <field name="settlement_line_ids" readonly="1">
+                                <list>
+                                    <field name="settlement_id"/>
+                                    <field name="advance_line_id"/>
+                                    <field name="particulars"/>
+                                    <field name="settled_amount" widget="monetary"/>
+                                    <field name="journal_id"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="total_settled_amount" widget="monetary" readonly="1"/>
+                                <field name="total_unsettled_balance" widget="monetary" readonly="1"
+                                       class="oe_subtotal_footer_separator"/>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Add any additional notes or comments here..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Fund Requisition Advance Tree View -->
+    <record id="petty_cash_fund_requisition_view_tree" model="ir.ui.view">
+        <field name="name">petty.cash.fund.requisition.view.tree</field>
+        <field name="model">petty.cash.fund.requisition</field>
+        <field name="arch" type="xml">
+            <list string="Fund Requisition Advances" sample="1" multi_edit="1">
+                <field name="name" decoration-bf="1"/>
+                <field name="date"/>
+                <field name="employee_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="created_by" optional="hide"/>
+                <field name="vessel_id"/>
+                <field name="total_budget" sum="Total Budget" widget="monetary"/>
+                <field name="total_expenses_incurred" sum="Total Expenses" widget="monetary"/>
+                <field name="total_amount" sum="Total Requested" widget="monetary" decoration-bf="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'submitted'"
+                       decoration-success="state == 'disbursed'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Fund Requisition Advance Search View -->
+    <record id="petty_cash_fund_requisition_view_search" model="ir.ui.view">
+        <field name="name">petty.cash.fund.requisition.view.search</field>
+        <field name="model">petty.cash.fund.requisition</field>
+        <field name="arch" type="xml">
+            <search string="Fund Requisition Advances">
+                <field name="name" string="Reference" filter_domain="[('name', 'ilike', self)]"/>
+                <field name="employee_id"/>
+                <field name="vessel_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+
+                <filter string="My Requisitions" name="my_requisitions"
+                        domain="[('created_by', '=', uid)]"/>
+                <separator/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Submitted" name="submitted" domain="[('state', '=', 'submitted')]"/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Disbursed" name="disbursed" domain="[('state', '=', 'disbursed')]"/>
+                <separator/>
+                <filter string="Requisition Date" name="date" date="date"/>
+
+                <group expand="0" string="Group By">
+                    <filter string="Employee" name="group_employee" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Vessel" name="group_vessel" context="{'group_by': 'vessel_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Requisition Date" name="group_date" context="{'group_by': 'date'}"/>
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Fund Requisition Advance Action -->
+    <record id="petty_cash_fund_requisition_action" model="ir.actions.act_window">
+        <field name="name">Fund Requisition Advances</field>
+        <field name="res_model">petty.cash.fund.requisition</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_my_requisitions': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a Fund Requisition Advance
+            </p>
+            <p>
+                Fund requisition advances help you request cash funds, tag bills, and create payments based on budget tracking and expenses incurred.
+            </p>
+        </field>
+    </record>
+
+</odoo>

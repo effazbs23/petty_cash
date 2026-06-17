@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_petty_cash_root"
+              name="Petty Cash"
+              sequence="50"
+              web_icon="petty_cash,static/description/logo.png"
+    />
+
+    <menuitem id="menu_petty_cash_operations" name="Operations"
+              parent="menu_petty_cash_root" sequence="10"/>
+
+    <!--    <menuitem id="menu_petty_cash_fund" name="Cash Funds"-->
+    <!--              parent="menu_petty_cash_operations"-->
+    <!--              action="action_petty_cash_fund" sequence="10"/>-->
+
+    <menuitem id="menu_petty_cash_request" name="Cash Requests"
+              parent="menu_petty_cash_operations"
+              action="action_petty_cash_request" sequence="20"/>
+
+    <!--<menuitem id="menu_petty_cash_issue" name="Cash Issues"
+              parent="menu_petty_cash_operations"
+              action="action_petty_cash_issue" sequence="30"/>-->
+
+    <menuitem id="menu_petty_cash_advance" name="Cash Advances"
+              parent="menu_petty_cash_operations"
+              action="action_petty_cash_advance" sequence="40"/>
+
+    <menuitem id="menu_petty_cash_settlement" name="Settlements"
+              parent="menu_petty_cash_operations"
+              action="action_petty_cash_settlement" sequence="50"/>
+    <!-- Add to views/petty_cash_menus.xml -->
+    <menuitem id="menu_petty_cash_reports" name="Reports"
+              parent="menu_petty_cash_root" sequence="20"/>
+
+    <menuitem id="menu_petty_cash_cashier_balance" name="Cashier Balance"
+              parent="menu_petty_cash_reports"
+              action="action_report_cashier_balance" sequence="10"/>
+
+
+    <menuitem id="menu_petty_cash_fund_requisition"
+              name="Fund"
+              parent="menu_petty_cash_root"
+              sequence="15"/>
+
+    <menuitem id="menu_petty_cash_fund_requisition_submenu"
+              name="Fund Requisition Advances"
+              parent="menu_petty_cash_fund_requisition"
+              action="petty_cash_fund_requisition_action"
+              sequence="5"/>
+
+    <menuitem id="menu_petty_cash_fund_requisition_settlement"
+              name="Fund Requisition Settlements"
+              parent="menu_petty_cash_fund_requisition"
+              action="petty_cash_fund_requisition_settlement_action"
+              sequence="6"/>
+
+
+
+
+    <menuitem
+        id="menu_account_head"
+        name="Account Heads"
+        parent="menu_petty_cash_fund_requisition"
+        action="action_account_head"
+        sequence="10"/>
+
+
+    <!-- <menuitem id="menu_petty_cash_expense_analysis" name="Expense Analysis"
+               parent="menu_petty_cash_reports"
+               action="action_petty_cash_expense_analysis" sequence="20"/>
+ -->
+    <!--<menuitem id="menu_petty_cash_pending_settlements" name="Pending Settlements"
+              parent="menu_petty_cash_reports"
+              action="action_petty_cash_pending_settlements" sequence="30"/>-->
+</odoo>

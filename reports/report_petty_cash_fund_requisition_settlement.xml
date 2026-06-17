@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="report_petty_cash_fund_requisition_settlement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div id="oe_structure_report_fund_settlement_1" class="oe_structure" />
+                        <t t-set="layout_document_title">
+                            <span t-field="o.name" />
+                        </t>
+
+                        <div class="col-12" style="position: relative; min-height: 10px;">
+                            <span t-field="o.state"
+                                  class="badge rounded-pill bg-secondary fs-6 px-3 py-2"
+                                  style="position: absolute; top: 0; right: 0;" />
+                        </div>
+                        <br /><br />
+
+                        <div class="row mt32 mb32">
+                            <div class="col-12">
+                                <table class="table table-sm mb-0"
+                                       style="border: 1px solid #dee2e6; border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; width: 100%; font-size: 14px;">
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-bold" style="width: 20%; padding: 10px;">Company</td>
+                                            <td style="width: 5%; padding: 10px;">:</td>
+                                            <td style="width: 25%; padding: 10px;"><span t-field="o.company_id.name" /></td>
+                                            <td class="fw-bold" style="padding: 10px;">Employee</td>
+                                            <td style="padding: 10px;">:</td>
+                                            <td style="padding: 10px;"><span t-field="o.employee_id.name" /></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold" style="padding: 10px;">Cost Center</td>
+                                            <td style="padding: 10px;">:</td>
+                                            <td style="padding: 10px;"><span t-field="o.vessel_id.name" /></td>
+                                            <td class="fw-bold" style="padding: 10px;">Settlement Date</td>
+                                            <td style="padding: 10px;">:</td>
+                                            <td style="padding: 10px;"><span t-field="o.date" /></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold" style="padding: 10px;">Fund Requisition</td>
+                                            <td style="padding: 10px;">:</td>
+                                            <td style="padding: 10px;"><span t-field="o.fund_requisition_id.name" /></td>
+                                            <td class="fw-bold" style="padding: 10px;">Settlement Mode</td>
+                                            <td style="padding: 10px;">:</td>
+                                            <td style="padding: 10px;"><span t-field="o.settlement_mode" /></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Advance Settlement Lines -->
+                        <div class="row mb16" t-if="o.line_ids">
+                            <div class="col-12">
+                                <strong style="font-size: 14px;">Advance Settlement Lines:</strong>
+                                <table class="table table-sm mt-2" style="border: 1px solid #dee2e6; font-size: 14px;">
+                                    <thead style="background-color: #f8f9fa;">
+                                        <tr>
+                                            <th style="padding: 10px; width: 8%;">SL</th>
+                                            <th style="padding: 10px; width: 25%;">Particulars</th>
+                                            <th style="padding: 10px; width: 15%;">Advance Amount</th>
+                                            <th style="padding: 10px; width: 15%;">Unsettled Balance</th>
+                                            <th style="padding: 10px; width: 15%;">Settled Amount</th>
+                                            <th style="padding: 10px; width: 22%;">Journal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="sl_no" t-value="0" />
+                                        <tr t-foreach="o.line_ids" t-as="line">
+                                            <t t-set="sl_no" t-value="sl_no + 1" />
+                                            <td style="padding: 10px;"><t t-esc="sl_no" /></td>
+                                            <td style="padding: 10px;"><span t-field="line.particulars" /></td>
+                                            <td style="padding: 10px; text-align: right;">
+                                                <span t-field="line.advance_amount" t-options='{"widget": "monetary", "display_currency": line.currency_id}' />
+                                            </td>
+                                            <td style="padding: 10px; text-align: right;">
+                                                <span t-field="line.unsettled_balance" t-options='{"widget": "monetary", "display_currency": line.currency_id}' />
+                                            </td>
+                                            <td style="padding: 10px; text-align: right;">
+                                                <span t-field="line.settled_amount" t-options='{"widget": "monetary", "display_currency": line.currency_id}' />
+                                            </td>
+                                            <td style="padding: 10px;"><span t-field="line.journal_id.name" /></td>
+                                        </tr>
+                                        <tr style="border-top: 2px solid #000; background-color: #f8f9fa;">
+                                            <td colspan="4" style="padding: 10px; text-align: right;"><strong>Total Settled Amount:</strong></td>
+                                            <td style="padding: 10px; text-align: right;">
+                                                <strong><span t-field="o.total_advance_amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}' /></strong>
+                                            </td>
+                                            <td />
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Bills -->
+                        <div class="row mb16" t-if="o.bill_ids">
+                            <div class="col-12">
+                                <strong style="font-size: 14px;">Bills:</strong>
+                                <table class="table table-sm mt-2" style="border: 1px solid #dee2e6; font-size: 14px;">
+                                    <thead style="background-color: #f8f9fa;">
+                                        <tr>
+                                            <th style="padding: 10px; width: 8%;">SL</th>
+                                            <th style="padding: 10px; width: 25%;">Bill Number</th>
+                                            <th style="padding: 10px; width: 25%;">Vendor</th>
+                                            <th style="padding: 10px; width: 15%;">Bill Date</th>
+                                            <th style="padding: 10px; width: 27%; text-align: right;">Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="sl_no" t-value="0" />
+                                        <tr t-foreach="o.bill_ids" t-as="bill">
+                                            <t t-set="sl_no" t-value="sl_no + 1" />
+                                            <td style="padding: 10px;"><t t-esc="sl_no" /></td>
+                                            <td style="padding: 10px;"><span t-field="bill.name" /></td>
+                                            <td style="padding: 10px;"><span t-field="bill.partner_id.name" /></td>
+                                            <td style="padding: 10px;"><span t-field="bill.invoice_date" /></td>
+                                            <td style="padding: 10px; text-align: right;">
+                                                <span t-field="bill.amount_total" t-options='{"widget": "monetary", "display_currency": o.currency_id}' />
+                                            </td>
+                                        </tr>
+                                        <tr style="border-top: 2px solid #000; background-color: #f8f9fa;">
+                                            <td colspan="4" style="padding: 10px; text-align: right;"><strong>Total Bill Amount:</strong></td>
+                                            <td style="padding: 10px; text-align: right;">
+                                                <strong><span t-field="o.total_bill_amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}' /></strong>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Summary -->
+                        <div class="row mt16">
+                            <div class="col-12">
+                                <table class="table table-condensed" style="border: 2px solid #000; font-size: 14px;">
+                                    <tbody>
+                                        <tr>
+                                            <td style="padding: 10px;">Total Advance Settled</td>
+                                            <td class="text-right" style="padding: 10px;">
+                                                <span t-field="o.total_advance_amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}' />
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 10px;">Total Bill Amount</td>
+                                            <td class="text-right" style="padding: 10px;">
+                                                <span t-field="o.total_bill_amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}' />
+                                            </td>
+                                        </tr>
+                                        <tr t-if="o.refund_amount > 0">
+                                            <td style="padding: 10px;"><strong>Refund to Company</strong></td>
+                                            <td class="text-right" style="padding: 10px;">
+                                                <strong><span t-field="o.refund_amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}' /></strong>
+                                            </td>
+                                        </tr>
+                                        <tr t-if="o.additional_payment > 0">
+                                            <td style="padding: 10px;"><strong>Additional Payment to Employee</strong></td>
+                                            <td class="text-right" style="padding: 10px;">
+                                                <strong><span t-field="o.additional_payment" t-options='{"widget": "monetary", "display_currency": o.currency_id}' /></strong>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row mt32" t-if="o.notes">
+                            <div class="col-12">
+                                <strong style="font-size: 14px;">Notes:</strong>
+                                <p t-field="o.notes" style="font-size: 14px;" />
+                            </div>
+                        </div>
+
+                        <!-- Signature block -->
+                        <div style="margin-top: 100px; page-break-inside: avoid; font-size: 14px;">
+                            <div style="border-top: 1px solid #dee2e6; padding-top: 30px;">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <p class="mb-1"><strong>Submitted By:</strong></p>
+                                        <p class="mb-1"><span t-field="o.employee_id.name" /></p>
+                                        <p class="mb-4 text-muted">Date: <span t-field="o.date" t-options='{"widget": "date"}' /></p>
+                                        <div style="border-top: 1px solid #000; width: 80%; padding-top: 10px; margin-top: 60px;">
+                                            <small class="text-muted">Signature</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <p class="mb-1"><strong>Approved By:</strong></p>
+                                        <p class="mb-2">Name : ________________________________</p>
+                                        <p class="mb-4 text-muted">Date: <span t-field="o.write_date" t-options='{"widget": "date"}' /></p>
+                                        <div style="border-top: 1px solid #000; width: 80%; margin-left: auto; padding-top: 10px; margin-top: 60px;">
+                                            <small class="text-muted">Signature</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="oe_structure_report_fund_settlement_2" class="oe_structure" />
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
